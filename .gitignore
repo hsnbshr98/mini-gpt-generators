@@ -1,0 +1,58 @@
+# Python virtual environments
+venv/
+.venv/
+env/
+ENV/
+
+# Python cache files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Jupyter notebooks checkpoints
+.ipynb_checkpoints/
+
+# PyTorch model files - usually too large for GitHub
+*.pt
+*.pth
+*.ckpt
+
+# Dataset / generated large files
+# Keep this commented if your data.txt is small and required for the project
+# data.txt
+
+# Hugging Face / dataset cache
+.cache/
+huggingface/
+datasets/
+
+# VS Code settings
+.vscode/
+
+# Environment variables
+.env
+.env.local
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Windows system files
+desktop.ini
+
+# Build / temporary folders
+build/
+dist/
+tmp/
+temp/
+
+# Reports temporary Word files
+~$*.docx
+
+# Zip files
+*.zip
+*.rar
+*.7z
