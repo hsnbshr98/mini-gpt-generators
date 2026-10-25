@@ -11,7 +11,7 @@ print(f"Loaded split: {split_name}")
 print(f"Number of poems: {len(poems)}")
 print("Columns:", poems.column_names)
 
-
+# Helper function
 def get_first_available(item, possible_keys, default=""):
     for key in possible_keys:
         if key in item and item[key] is not None:

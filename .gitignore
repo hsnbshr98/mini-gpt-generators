@@ -56,3 +56,6 @@ temp/
 *.zip
 *.rar
 *.7z
+# Reference PDFs
+1706.03762v7.pdf
+AI Project.pdf

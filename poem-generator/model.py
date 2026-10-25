@@ -14,18 +14,21 @@ class Head(nn.Module):
         self.dropout = nn.Dropout(dropout)
 
     def forward(self, x):
+        #16 sequences in one batch, each of length 256, and each token represented by a vector of size 128.
         B, T, C = x.shape
 
-        k = self.key(x)
-        q = self.query(x)
+        k = self.key(x) #(B, T, C -> B, T, head_size)
+        q = self.query(x) #(B, T, C -> B, T, head_size)
 
-        wei = q @ k.transpose(-2, -1) * k.shape[-1] ** -0.5
-        wei = wei.masked_fill(self.tril[:T, :T] == 0, float("-inf"))
+        wei = q @ k.transpose(-2, -1) * k.shape[-1] ** -0.5 #(B, T, head_size) @ (B, head_size, T) -> (B, T, T)
+        #Because large dot products can make softmax too sharp and unstable.
+        #Scaling helps training become more stable.
+        wei = wei.masked_fill(self.tril[:T, :T] == 0, float("-inf")) #(B, T, T)
         wei = F.softmax(wei, dim=-1)
         wei = self.dropout(wei)
 
         v = self.value(x)
-        return wei @ v
+        return wei @ v #(B, T, T) @ (B, T, head_size) -> (B, T, head_size)
 
 
 class MultiHeadAttention(nn.Module):
